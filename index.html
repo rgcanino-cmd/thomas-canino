@@ -35,6 +35,21 @@ h1{font-size:clamp(44px,8vw,92px);line-height:1;font-weight:800;letter-spacing:-
 .hero p{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:34em;margin-top:16px;text-wrap:pretty;font-weight:500}
 .scene{display:block;width:100%;height:clamp(260px,22vw,560px);margin-top:10px}
 .scene text{font:700 25px 'Schibsted Grotesk',system-ui,sans-serif}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.perf{--barre:light-dark(#0a86c4,#0a9bd6);margin:0 max(5vw,18px,(100vw - 1160px)/2) 14px 14px;height:calc(clamp(260px,22vw,560px) - 22px);display:flex;flex-direction:column;padding:12px 18px 14px;border-radius:18px;background:light-dark(#fff,#04102a);color:light-dark(#001a4f,#fff)}
+.perf figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;font-weight:800;font-size:18px;line-height:1.3}
+.perf small{font-size:13px;font-weight:500;color:var(--soft)}
+.perf ul,.perf li{min-height:0}.perf ul{flex:1;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:6px}
+.perf li{display:flex;flex-direction:column;padding-top:6px;border-top:1px solid var(--line)}
+.perf li>b{line-height:1.2;font-size:16px}.perf li>small{line-height:1.25}
+.perf svg{flex:1;display:block;width:100%;height:0;min-height:0;margin-top:6px;overflow:visible}
+.bars{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:3px}
+.bars span{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px;font-size:13px;line-height:1.2;font-weight:500;white-space:nowrap}
+.bars i{height:8px;border-radius:0 4px 4px 0;background:var(--barre)}.bars .hot{background:var(--rose)}
+@media(min-width:761px){.scene{mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}
+@media(min-width:761px) and (max-width:1199px){.perf li>small{display:none}}
+@media(min-width:1200px){.scene{mask-image:linear-gradient(90deg,#000 80%,transparent)}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.perf{height:310px;margin:18px max(5vw,18px) 26px}}
 .flow{stroke-dasharray:4 15}
 @media(prefers-reduced-motion:no-preference){.flow{animation:f 1.6s linear infinite}@keyframes f{to{stroke-dashoffset:-38}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -70,7 +85,7 @@ footer{margin-top:clamp(44px,6vw,80px);color:#c4d6f6;font-size:15px}
 <header>
 <nav aria-label="Sections"><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><button id="lang" type="button" lang="en" aria-label="View this site in English"><svg class="uk" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="u1"><path d="M0 0h60v30H0z"/></clipPath><clipPath id="u2"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#u1)"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" clip-path="url(#u2)" stroke="#c8102e" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></g></svg><svg class="fr" viewBox="0 0 45 30" aria-hidden="true"><path d="M0 0h15v30H0z" fill="#002654"/><path d="M15 0h15v30H15z" fill="#fff"/><path d="M30 0h15v30H30z" fill="#ce1126"/></svg><span>English</span></button></nav>
 <div class="hero"><div class="in"><h1>Thomas Canino</h1><p>DBA SQL Server et Oracle, basé à Grasse. Depuis 2013, je m’occupe de bases de données, surtout celles qui n’ont pas le droit de s’arrêter.</p></div></div>
-<svg class="scene" viewBox="-600 0 2400 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Carte de l’Europe. Deux bases de données synchronisées dans une région Azure principale, reliées par une ligne pointillée à une troisième dans une région de secours. Un point marque Grasse.">
+<div class="duo"><svg class="scene" viewBox="-600 0 2400 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Carte de l’Europe. Deux bases de données synchronisées dans une région Azure principale, reliées par une ligne pointillée à une troisième dans une région de secours. Un point marque Grasse.">
 <defs>
 <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".09" stop-color="#000"/><stop offset=".4" stop-color="#fff"/></linearGradient><mask id="mk" maskUnits="userSpaceOnUse" x="-600" y="0" width="2400" height="520"><path d="M-600 0h2400v520H-600z" fill="url(#fd)"/></mask>
 <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--cloud)"/><stop offset="1" stop-color="var(--cloud2)"/></linearGradient>
@@ -86,6 +101,12 @@ footer{margin-top:clamp(44px,6vw,80px);color:#c4d6f6;font-size:15px}
 <rect x="351.9" y="69" width="162.2" height="38" rx="19" fill="var(--rose)"/><text x="433" y="96" text-anchor="middle" fill="#2b0010">Synchrone</text><rect x="562" y="45" width="176" height="38" rx="19" fill="var(--rose)"/><text x="650" y="72" text-anchor="middle" fill="#2b0010">Asynchrone</text><rect x="296.7" y="293" width="272.6" height="38" rx="19" fill="var(--pill)"/><text x="433" y="320" text-anchor="middle" fill="var(--pillt)">Région principale</text><rect x="663.7" y="293" width="272.6" height="38" rx="19" fill="var(--pill)"/><text x="800" y="320" text-anchor="middle" fill="var(--pillt)">Région de secours</text>
 <circle cx="490" cy="460" r="8" fill="var(--rose)" stroke="#fff" stroke-width="3"/><rect x="509.6" y="441" width="120.80000000000001" height="38" rx="19" fill="var(--pill)"/><text x="570" y="468" text-anchor="middle" fill="var(--pillt)">Grasse</text>
 </svg>
+<figure class="perf"><figcaption>Analyse de performance <small>Exemple, valeurs fictives</small></figcaption><ul>
+<li><b>CPU</b><small>Quand ça monte</small><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 47L16 43 32 46 48 40 64 44 80 38 96 42 108 30 120 9 132 6 146 11 158 32 172 41 186 38 200 42V60H0z" fill="var(--barre)" opacity=".18"/><path d="M0 47L16 43 32 46 48 40 64 44 80 38 96 42 108 30M158 32L172 41 186 38 200 42" fill="none" stroke="var(--barre)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M108 30L120 9 132 6 146 11 158 32" fill="none" stroke="var(--rose)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></li>
+<li><b>Waits</b><small>Où passe le temps</small><div class="bars"><span>LCK_M_X<i class="hot" style="width:100%"></i></span><span>CXPACKET<i style="width:52%"></i></span><span>WRITELOG<i style="width:27%"></i></span></div></li>
+<li><b>Locks</b><small>Qui bloque qui</small><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M44 30H88M112 30C132 30 130 12 152 12M112 30C132 30 130 48 152 48" fill="none" stroke="var(--rose)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="28" cy="30" r="17" fill="var(--rose)"/><path d="M23.500 28v-4a4.500 4.500 0 0 1 9 0v4" fill="none" stroke="#2b0010" stroke-width="2.500"/><rect x="20.500" y="28" width="15" height="11" rx="2" fill="#2b0010"/><g fill="var(--barre)"><circle cx="100" cy="30" r="11"/><circle cx="164" cy="12" r="11"/><circle cx="164" cy="48" r="11"/></g><path d="M100 24v6h4M164 6v6h4M164 42v6h4" fill="none" stroke="light-dark(#fff,#04102a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+<li><b>Queries</b><small>Celle qui coûte cher</small><div class="bars"><span>UPDATE …<i class="hot" style="width:100%"></i></span><span>SELECT …<i style="width:44%"></i></span><span>EXEC …<i style="width:23%"></i></span></div></li>
+</ul></figure></div>
 </header>
 <main>
 <section class="band navy"><dl class="in figs"><div><dt>300</dt><dd>instances SQL Server administrées</dd></div><div><dt>60 To</dt><dd>et plus, sur une seule plateforme de production</dd></div><div><dt>24/7</dt><dd>des environnements critiques, à toute heure</dd></div><div><dt>DP-300</dt><dd>certifié Microsoft Azure SQL</dd></div></dl></section>
@@ -127,6 +148,11 @@ const EN={
 "Parcours": "Experience",
 "Contact": "Contact",
 "DBA SQL Server et Oracle, basé à Grasse. Depuis 2013, je m’occupe de bases de données, surtout celles qui n’ont pas le droit de s’arrêter.": "SQL Server and Oracle DBA based in Grasse, France. Since 2013, I have looked after databases, mostly the ones that must never stop.",
+"Exemple, valeurs fictives": "Example, made-up values",
+"Quand ça monte": "When it climbs",
+"Où passe le temps": "Where time goes",
+"Qui bloque qui": "Who blocks whom",
+"Celle qui coûte cher": "The expensive one",
 "Synchrone": "Sync",
 "Asynchrone": "Async",
 "Région principale": "Primary region",

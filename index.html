@@ -118,7 +118,7 @@ footer{margin-top:clamp(44px,6vw,80px);color:#c4d6f6;font-size:15px}
 <div><h3>Diplômes et langue</h3><ul><li>Licence professionnelle Réseaux et Télécommunications, IUT de Nice, 2011</li><li>BTS Informatique de gestion, en alternance, 2010</li><li>Anglais : bon à l’écrit, technique à l’oral</li></ul></div></div>
 </div></section>
 
-<section class="band navy" id="contact"><div class="in"><h2>Me contacter</h2><div class="mail"><a href="mailto:thomascanino@hotmail.fr">thomascanino@hotmail.fr</a><button id="copy" type="button">Copier l’adresse</button></div><footer>Thomas Canino, Grasse</footer></div></section>
+<section class="band navy" id="contact"><div class="in"><h2>Me contacter</h2><div class="mail"><a href="mailto:rgcanino@gmail.com">rgcanino@gmail.com</a><button id="copy" type="button">Copier l’adresse</button></div><footer>Thomas Canino, Grasse</footer></div></section>
 </main>
 <script>{
 const EN={
@@ -216,6 +216,6 @@ let saved;try{saved=localStorage.getItem('lang')}catch{}
 if(location.hash==='#en'||saved==='en')set('en');
 btn.addEventListener('click',()=>{const l=root.lang==='en'?'fr':'en';set(l);try{localStorage.setItem('lang',l)}catch{}});
 addEventListener('hashchange',()=>{if(location.hash==='#en')set('en')});
-copy.addEventListener('click',async()=>{const en=root.lang==='en';try{await navigator.clipboard.writeText('thomascanino@hotmail.fr');copy.textContent=en?'Address copied':'Adresse copiée'}catch{copy.textContent=en?'Copying is blocked here':'Copie bloquée ici'}setTimeout(()=>copy.textContent=T('Copier l’adresse'),2500)});
+copy.addEventListener('click',async()=>{const en=root.lang==='en';try{await navigator.clipboard.writeText('rgcanino@gmail.com');copy.textContent=en?'Address copied':'Adresse copiée'}catch{copy.textContent=en?'Copying is blocked here':'Copie bloquée ici'}setTimeout(()=>copy.textContent=T('Copier l’adresse'),2500)});
 }</script>
 </body></html>

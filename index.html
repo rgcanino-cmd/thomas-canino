@@ -58,7 +58,7 @@ h1{font-size:clamp(44px,8vw,92px);line-height:1;font-weight:800;letter-spacing:-
 .dip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(24px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
 .dip h3{margin-bottom:12px}.dip li{padding:8px 0;border-top:1px solid var(--line)}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
-.mail a{font-size:clamp(23px,4.6vw,50px);font-weight:800;letter-spacing:-.025em;text-decoration-color:var(--rose);text-decoration-thickness:4px;text-underline-offset:9px}
+.mail a{font-size:clamp(16px,5.6vw,50px);font-weight:800;letter-spacing:-.025em;text-decoration-color:var(--rose);text-decoration-thickness:4px;text-underline-offset:9px}
 button{font:700 16px 'Schibsted Grotesk',system-ui,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:23px;background:var(--rose);color:#2b0010;cursor:pointer}
 footer{margin-top:clamp(44px,6vw,80px);color:#c4d6f6;font-size:15px}
 @media(max-width:900px){.core ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -118,7 +118,7 @@ footer{margin-top:clamp(44px,6vw,80px);color:#c4d6f6;font-size:15px}
 <div><h3>Diplômes et langue</h3><ul><li>Licence professionnelle Réseaux et Télécommunications, IUT de Nice, 2011</li><li>BTS Informatique de gestion, en alternance, 2010</li><li>Anglais : bon à l’écrit, technique à l’oral</li></ul></div></div>
 </div></section>
 
-<section class="band navy" id="contact"><div class="in"><h2>Me contacter</h2><div class="mail"><a href="mailto:rgcanino@gmail.com">rgcanino@gmail.com</a><button id="copy" type="button">Copier l’adresse</button></div><footer>Thomas Canino, Grasse</footer></div></section>
+<section class="band navy" id="contact"><div class="in"><h2>Me contacter</h2><div class="mail"><a href="mailto:thomas.canino.dba@outlook.fr">thomas.canino.dba@outlook.fr</a><button id="copy" type="button">Copier l’adresse</button></div><footer>Thomas Canino, Grasse</footer></div></section>
 </main>
 <script>{
 const EN={
@@ -216,6 +216,6 @@ let saved;try{saved=localStorage.getItem('lang')}catch{}
 if(location.hash==='#en'||saved==='en')set('en');
 btn.addEventListener('click',()=>{const l=root.lang==='en'?'fr':'en';set(l);try{localStorage.setItem('lang',l)}catch{}});
 addEventListener('hashchange',()=>{if(location.hash==='#en')set('en')});
-copy.addEventListener('click',async()=>{const en=root.lang==='en';try{await navigator.clipboard.writeText('rgcanino@gmail.com');copy.textContent=en?'Address copied':'Adresse copiée'}catch{copy.textContent=en?'Copying is blocked here':'Copie bloquée ici'}setTimeout(()=>copy.textContent=T('Copier l’adresse'),2500)});
+copy.addEventListener('click',async()=>{const en=root.lang==='en';try{await navigator.clipboard.writeText('thomas.canino.dba@outlook.fr');copy.textContent=en?'Address copied':'Adresse copiée'}catch{copy.textContent=en?'Copying is blocked here':'Copie bloquée ici'}setTimeout(()=>copy.textContent=T('Copier l’adresse'),2500)});
 }</script>
 </body></html>
